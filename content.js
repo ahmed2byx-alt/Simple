@@ -171,6 +171,8 @@ if (subjectName !== null && !isSafeSubjectName(subjectName)) {
 
                         return decodeURIComponent(fileUrl.pathname.slice(subjectDirectory.pathname.length));
                     });
+            // ▼▼▼ إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): البداية ▼▼▼
+            // لو السيرفر رفض يعرض قائمة ملفات الدرس (403/404) بنقرأ الملف الجديد Subjects/files.json بدلها.
             } else if (response.status === 403 || response.status === 404) {
                 const indexResponse = await fetch(new URL("../files.json", subjectDirectory));
                 if (indexResponse.ok) {
@@ -180,6 +182,7 @@ if (subjectName !== null && !isSafeSubjectName(subjectName)) {
                     }
                 }
             }
+            // ▲▲▲ إصلاح مؤقت: النهاية ▲▲▲
 
             if (!listedNames) {
                 return null;
@@ -608,3 +611,4 @@ if (subjectName !== null && !isSafeSubjectName(subjectName)) {
 } else {
     signalPageContentReady();
 }
+
