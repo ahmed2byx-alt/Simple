@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <script src="page-transition.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <title>صفحة المحتوى | Make It Simple</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="content.js" defer></script>
+    <script src="subjects.js" defer></script>
+</head>
+
+<body class="content-page">
+    <!-- Header and navigation -->
+    <div class="back image">
+        <div class="link">
+            <a href="index.html">الرئيسية</a>
+            <button class="about-trigger" id="about-trigger" type="button"
+                aria-haspopup="dialog" aria-controls="about-dialog">عن الموقع</button>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=simpellawany%40gmail.com"
+                target="_blank" rel="noopener noreferrer">تواصل معنا</a>
+        </div>
+    </div>
+
+        <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"
+            aria-describedby="about-description">
+            <button class="about-dialog-close" type="button" aria-label="إغلاق النافذة"
+                data-close-about>&times;</button>
+            <div class="about-dialog-content">
+                <p class="about-dialog-eyebrow">أهلًا بيك في Make It Simple</p>
+                <h2 id="about-title">عن الموقع</h2>
+                <p id="about-description">
+                    أنا أحمد عبد المنعم قاسم، مطوّر مبتدئ، وعملت الموقع ده عشان أقدّم محتوى تقني سهل وواضح.
+                    استعنت بأدوات الذكاء الاصطناعي في كتابة وتطوير بعض أجزاء الموقع.
+                </p>
+                <p>لو قابلتك أي مشكلة في الموقع، ياريت تتواصل معانا.</p>
+            </div>
+        </dialog>
+
+    <main class="subject-page">
+        <div class="subject-heading-row">
+            <div class="subject-title-slot" id="subject-title-slot"></div>
+            <div class="first font2 site-search site-search--subject" data-subject-search>
+                <form class="site-search-form" role="search" autocomplete="off">
+                    <input id="site-search-input" class="site-search-input" type="search"
+                        placeholder="ابحث في الموقع" aria-label="ابحث في المواضيع"
+                        aria-controls="site-search-panel" aria-expanded="false" />
+                    <button class="site-search-submit" type="submit" aria-label="بحث">
+                        <img src="logo/search.png" alt="" />
+                    </button>
+                    <div class="site-search-panel" id="site-search-panel" role="listbox" hidden></div>
+                </form>
+            </div>
+        </div>
+        <div id="subject-content" class="subject-content"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer">
+            <p class="footer-follow">تابعنا</p>
+            <div class="social-links">
+                <a href="#"><img src="logo/facebook.png" alt="فيسبوك"></a>
+                <a href="#"><img src="logo/youtube.png" alt="يوتيوب"></a>
+            </div>
+            <p class="footer-copyright" dir="ltr">© Copyright 2026 Simpelle</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#20354c"/>
+      <stop offset="1" stop-color="#345a73"/>
+    </linearGradient>
+    <linearGradient id="chip" x2="0" y2="1">
+      <stop stop-color="#f7f1e5"/>
+      <stop offset="1" stop-color="#c6d9dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" rx="42" fill="url(#bg)"/>
+  <circle cx="220" cy="190" r="190" fill="#f3b58f" opacity=".09"/>
+  <circle cx="746" cy="419" r="210" fill="#7bd7d1" opacity=".1"/>
+  <ellipse cx="480" cy="475" rx="305" ry="37" fill="#13283b" opacity=".4"/>
+  <g transform="translate(167 208)">
+    <rect x="0" y="0" width="282" height="188" rx="24" fill="url(#chip)" stroke="#fff" stroke-width="7"/>
+    <rect x="43" y="38" width="196" height="112" rx="17" fill="#2a4057"/>
+    <text x="141" y="108" text-anchor="middle" fill="#f3b58f" font-family="Arial,sans-serif" font-size="43" font-weight="700">CPU</text>
+    <g stroke="#f3b58f" stroke-width="9" stroke-linecap="round">
+      <path d="M38-14v14m42-14v14m42-14v14m42-14v14m42-14v14m42-14v14"/>
+      <path d="M38 188v14m42-14v14m42-14v14m42-14v14m42-14v14m42-14v14"/>
+    </g>
+  </g>
+  <g transform="translate(535 134) rotate(8 120 34)">
+    <rect x="0" y="0" width="257" height="69" rx="17" fill="#70c8c0" stroke="#c9f0e5" stroke-width="6"/>
+    <rect x="27" y="15" width="43" height="37" rx="6" fill="#26465c"/>
+    <rect x="82" y="15" width="43" height="37" rx="6" fill="#26465c"/>
+    <rect x="137" y="15" width="43" height="37" rx="6" fill="#26465c"/>
+    <rect x="192" y="15" width="43" height="37" rx="6" fill="#26465c"/>
+    <path d="M28 69v16m28-16v16m28-16v16m28-16v16m28-16v16m28-16v16m28-16v16m28-16v16" stroke="#e8d89e" stroke-width="5"/>
+  </g>
+  <g transform="translate(564 292) rotate(-7 105 70)">
+    <rect x="0" y="0" width="213" height="142" rx="22" fill="#f0b48e" stroke="#ffe0c4" stroke-width="6"/>
+    <rect x="26" y="25" width="160" height="92" rx="14" fill="#2a4057"/>
+    <path d="M53 54h105m-105 27h77" stroke="#80d8cf" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="162" cy="98" r="8" fill="#f3b58f"/>
+  </g>
+</svg>

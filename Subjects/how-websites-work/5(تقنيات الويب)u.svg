@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#20354c"/>
+      <stop offset="1" stop-color="#345a73"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" rx="42" fill="url(#bg)"/>
+  <circle cx="480" cy="295" r="270" fill="#76d4cb" opacity=".09"/>
+  <g fill="none" stroke="#7ed9d3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M480 174v51m0 0-174 75m174-75 174 75M306 300v65m348-65v65m-348 0 174 81m174-81-174 81"/>
+  </g>
+  <g>
+    <rect x="365" y="83" width="230" height="91" rx="28" fill="#f5eee2" stroke="#fff" stroke-width="6"/>
+    <text x="480" y="141" text-anchor="middle" fill="#2b4358" font-family="Arial,sans-serif" font-size="34" font-weight="700">HTML</text>
+    <rect x="154" y="265" width="230" height="91" rx="28" fill="#76cfc6" stroke="#c9f0e5" stroke-width="6"/>
+    <text x="269" y="323" text-anchor="middle" fill="#233b51" font-family="Arial,sans-serif" font-size="34" font-weight="700">CSS</text>
+    <rect x="576" y="265" width="230" height="91" rx="28" fill="#f1b58f" stroke="#ffe0c4" stroke-width="6"/>
+    <text x="691" y="323" text-anchor="middle" fill="#233b51" font-family="Arial,sans-serif" font-size="34" font-weight="700">JavaScript</text>
+    <rect x="365" y="444" width="230" height="91" rx="28" fill="#f5eee2" stroke="#fff" stroke-width="6"/>
+    <path d="m445 492 23 23 49-51" fill="none" stroke="#69b7a9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="480" cy="257" r="16" fill="#f3b58f" stroke="#ffe0c4" stroke-width="5"/>
+  <circle cx="306" cy="390" r="12" fill="#f3b58f"/><circle cx="654" cy="390" r="12" fill="#76cfc6"/>
+</svg>

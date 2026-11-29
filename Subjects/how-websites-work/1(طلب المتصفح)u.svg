@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#20354c"/>
+      <stop offset="1" stop-color="#345a73"/>
+    </linearGradient>
+    <linearGradient id="device" x2="0" y2="1">
+      <stop stop-color="#f8f2e8"/>
+      <stop offset="1" stop-color="#c9dce0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#7bd6d0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7bd6d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" rx="42" fill="url(#bg)"/>
+  <circle cx="480" cy="285" r="260" fill="url(#glow)"/>
+  <ellipse cx="480" cy="482" rx="260" ry="30" fill="#13283b" opacity=".42"/>
+  <path d="M200 380h560c46 0 82-34 82-78 0-41-31-74-71-78-14-56-65-96-126-96-54 0-101 32-120 79-11-5-24-8-38-8-52 0-94 42-94 94 0 4 0 8 1 12-33 8-54 36-54 71 0 42 35 74 82 74z" fill="url(#device)" stroke="#fff" stroke-width="6"/>
+  <g transform="translate(320 180)">
+    <rect x="0" y="0" width="320" height="200" rx="18" fill="#2a4057" stroke="#f2b58f" stroke-width="6"/>
+    <path d="M160 160V80m0 0-25 25m25-25 25 25" fill="none" stroke="#80d8cf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#f2b58f" stroke="#ffe0c4" stroke-width="5">
+    <rect x="180" y="410" width="140" height="90" rx="16"/>
+    <rect x="640" y="410" width="140" height="90" rx="16"/>
+  </g>
+  <g stroke="#2a4057" stroke-width="6" stroke-linecap="round">
+    <path d="M210 440h80m-80 25h50"/>
+    <path d="M670 440h80m-80 25h50"/>
+  </g>
+  <path d="M250 410v-35m440 35v-35" stroke="#80d8cf" stroke-width="6" stroke-dasharray="6 10" stroke-linecap="round"/>
+</svg>
