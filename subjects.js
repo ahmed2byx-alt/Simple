@@ -156,6 +156,7 @@ function createSubjectCard(subject, index) {
 async function discoverSubjects() {
     let folders = [];
 
+    // 1. Try server directory listing (works on VS Code Live Server).
     try {
         const response = await fetch(SUBJECTS_DIRECTORY);
         if (response.ok) {
@@ -163,25 +164,37 @@ async function discoverSubjects() {
             folders = Array.from(listing.querySelectorAll("#files a.icon-directory"))
                 .map((link) => link.querySelector(".name")?.textContent.trim() || link.title);
         }
-    } catch (error) {
-        folders = [];
+    } catch (_) {
+        // Network error — fall through to index.json below.
     }
 
-    // ▼▼▼ إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): البداية ▼▼▼
-    // الاستضافة مبترجعش قائمة ملفات مجلد Subjects، فلو القراءة المباشرة فشلت بنقرأ الملف الجديد Subjects/index.json بدلها.
+    // 2. Fall back to Subjects/index.json (committed manifest, works on any host).
+    //    Run generate-index.ps1 before each deploy to keep it up to date.
     if (!folders.length) {
         const indexUrl = new URL("index.json", SUBJECTS_DIRECTORY);
-        const indexResponse = await fetch(indexUrl);
+        let indexResponse;
+        try {
+            indexResponse = await fetch(indexUrl);
+        } catch (networkError) {
+            throw new Error(`Could not reach ${indexUrl}: ${networkError.message}`);
+        }
+        if (indexResponse.status === 404) {
+            throw new Error(
+                "Subjects/index.json not found. Run generate-index.ps1 before deploying."
+            );
+        }
         if (!indexResponse.ok) {
             throw new Error(`Could not load ${indexUrl} (${indexResponse.status})`);
         }
         folders = await indexResponse.json();
+        if (!Array.isArray(folders)) {
+            throw new Error("Subjects/index.json must be a JSON array of folder names.");
+        }
     }
-    // ▲▲▲ إصلاح مؤقت: النهاية ▲▲▲
 
     folders = folders.filter(isSafeSubjectFolder);
     if (!folders.length) {
-        throw new Error("The Subjects directory listing is unavailable.");
+        throw new Error("No valid subject folders found in Subjects/index.json.");
     }
 
     const subjects = await Promise.all(folders.map(readSubject));
