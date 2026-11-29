@@ -154,23 +154,35 @@ function createSubjectCard(subject, index) {
 }
 
 async function discoverSubjects() {
-    const response = await fetch(SUBJECTS_DIRECTORY);
-    if (!response.ok) {
-        throw new Error(`Could not list ${SUBJECTS_DIRECTORY} (${response.status})`);
+    let folders = [];
+
+    try {
+        const response = await fetch(SUBJECTS_DIRECTORY);
+        if (response.ok) {
+            const listing = new DOMParser().parseFromString(await response.text(), "text/html");
+            folders = Array.from(listing.querySelectorAll("#files a.icon-directory"))
+                .map((link) => link.querySelector(".name")?.textContent.trim() || link.title);
+        }
+    } catch (error) {
+        folders = [];
     }
 
-    const listing = new DOMParser().parseFromString(await response.text(), "text/html");
-    const directoryLinks = listing.querySelectorAll("#files a.icon-directory");
-    if (!directoryLinks.length) {
+    // ▼▼▼ إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): البداية ▼▼▼
+    // الاستضافة مبترجعش قائمة ملفات مجلد Subjects، فلو القراءة المباشرة فشلت بنقرأ الملف الجديد Subjects/index.json بدلها.
+    if (!folders.length) {
+        const indexUrl = new URL("index.json", SUBJECTS_DIRECTORY);
+        const indexResponse = await fetch(indexUrl);
+        if (!indexResponse.ok) {
+            throw new Error(`Could not load ${indexUrl} (${indexResponse.status})`);
+        }
+        folders = await indexResponse.json();
+    }
+    // ▲▲▲ إصلاح مؤقت: النهاية ▲▲▲
+
+    folders = folders.filter(isSafeSubjectFolder);
+    if (!folders.length) {
         throw new Error("The Subjects directory listing is unavailable.");
     }
-
-    const folders = Array.from(directoryLinks)
-        .map((link) => {
-            const name = link.querySelector(".name")?.textContent.trim() || link.title;
-            return name;
-        })
-        .filter(isSafeSubjectFolder);
 
     const subjects = await Promise.all(folders.map(readSubject));
     return subjects.sort((first, second) => first.title.localeCompare(second.title, "ar"));
@@ -541,3 +553,4 @@ loadSubjects().catch((error) => {
         }
     }
 });
+

@@ -12,8 +12,9 @@
 
     <title>صفحة المحتوى | Make It Simple</title>
     <link rel="stylesheet" href="style.css">
-    <script src="content.js" defer></script>
-    <script src="subjects.js" defer></script>
+    <!-- إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): ?v=2 لتخطي الكاش بعد تعديل content.js و subjects.js. الإصلاح جوه دالة loadMediaFromDirectoryListing في content.js ودالة discoverSubjects في subjects.js، بالإضافة لملفين جداد Subjects/index.json و Subjects/files.json -->
+    <script src="content.js?v=2" defer></script>
+    <script src="subjects.js?v=2" defer></script>
 </head>
 
 <body class="content-page">
@@ -75,3 +76,4 @@
 </body>
 
 </html>
+

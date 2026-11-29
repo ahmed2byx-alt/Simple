@@ -157,29 +157,38 @@ if (subjectName !== null && !isSafeSubjectName(subjectName)) {
 
         async function loadMediaFromDirectoryListing() {
             const response = await fetch(subjectDirectory);
-            if (response.status === 403 || response.status === 404) {
-                return null;
-            }
+            let listedNames = null;
 
-            if (!response.ok) {
-                throw new Error(`Could not load ${subjectDirectory} (${response.status})`);
-            }
+            if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+                const listing = new DOMParser().parseFromString(await response.text(), "text/html");
+                listedNames = Array.from(listing.querySelectorAll("a[href]"))
+                    .map((link) => {
+                        const fileUrl = new URL(link.getAttribute("href"), subjectDirectory);
+                        if (fileUrl.origin !== subjectDirectory.origin
+                            || !fileUrl.pathname.startsWith(subjectDirectory.pathname)) {
+                            return null;
+                        }
 
-            if (!response.headers.get("content-type")?.includes("text/html")) {
-                return null;
-            }
-
-            const listing = new DOMParser().parseFromString(await response.text(), "text/html");
-            const files = Array.from(listing.querySelectorAll("a[href]"))
-                .map((link) => {
-                    const fileUrl = new URL(link.getAttribute("href"), subjectDirectory);
-                    if (fileUrl.origin !== subjectDirectory.origin
-                        || !fileUrl.pathname.startsWith(subjectDirectory.pathname)) {
-                        return null;
+                        return decodeURIComponent(fileUrl.pathname.slice(subjectDirectory.pathname.length));
+                    });
+            // ▼▼▼ إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): البداية ▼▼▼
+            // لو السيرفر رفض يعرض قائمة ملفات الدرس (403/404) بنقرأ الملف الجديد Subjects/files.json بدلها.
+            } else if (response.status === 403 || response.status === 404) {
+                const indexResponse = await fetch(new URL("../files.json", subjectDirectory));
+                if (indexResponse.ok) {
+                    const index = await indexResponse.json();
+                    if (!Array.isArray(index) && Array.isArray(index[subjectName])) {
+                        listedNames = index[subjectName];
                     }
+                }
+            }
+            // ▲▲▲ إصلاح مؤقت: النهاية ▲▲▲
 
-                    return decodeURIComponent(fileUrl.pathname.slice(subjectDirectory.pathname.length));
-                })
+            if (!listedNames) {
+                return null;
+            }
+
+            const files = listedNames
                 .map((fileName) => {
                     if (!fileName) {
                         return null;
@@ -602,3 +611,4 @@ if (subjectName !== null && !isSafeSubjectName(subjectName)) {
 } else {
     signalPageContentReady();
 }
+
