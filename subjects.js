@@ -167,6 +167,8 @@ async function discoverSubjects() {
         folders = [];
     }
 
+    // ▼▼▼ إصلاح مؤقت (٢٩ نوفمبر ٢٠٢٦): البداية ▼▼▼
+    // الاستضافة مبترجعش قائمة ملفات مجلد Subjects، فلو القراءة المباشرة فشلت بنقرأ الملف الجديد Subjects/index.json بدلها.
     if (!folders.length) {
         const indexUrl = new URL("index.json", SUBJECTS_DIRECTORY);
         const indexResponse = await fetch(indexUrl);
@@ -175,6 +177,7 @@ async function discoverSubjects() {
         }
         folders = await indexResponse.json();
     }
+    // ▲▲▲ إصلاح مؤقت: النهاية ▲▲▲
 
     folders = folders.filter(isSafeSubjectFolder);
     if (!folders.length) {
@@ -550,3 +553,4 @@ loadSubjects().catch((error) => {
         }
     }
 });
+
